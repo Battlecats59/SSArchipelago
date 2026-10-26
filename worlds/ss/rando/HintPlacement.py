@@ -26,7 +26,7 @@ class Hints:
 
         self.hint_regions = HintRegions(self.world)
         
-        if self.world.options.hint_distribution != 7 and self.world.options.hint_distribution != 4:
+        if self.world.options.hint_distribution != "location_and_item_hints_only" and self.world.options.hint_distribution != "junk":
             self.hint_regions.get_sots_barren_regions()
             self.hint_regions.get_path_regions()
             self.hint_regions.get_er_regions()
