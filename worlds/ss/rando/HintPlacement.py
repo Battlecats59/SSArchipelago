@@ -496,6 +496,13 @@ class HintRegions:
         self.er_nonpriority_regions = []
 
     def get_sots_barren_regions(self):
+        advancement_locations = {loc for loc in self.world.get_locations() if loc.advancement}
+        base_state = CollectionState(self.multiworld)
+        base_state.sweep_for_advancements(
+            [loc for loc in self.multiworld.get_filled_locations() if loc not in advancement_locations]
+        )
+        base_state.locations_checked |= base_state.advancements
+
         for reg in HINT_REGIONS:
             if (
                 reg == "Hylia's Realm"
@@ -508,19 +515,19 @@ class HintRegions:
             for loc in self.world.get_locations():
                 if loc.region != reg:
                     continue
-                state = CollectionState(self.multiworld)
+                if not loc.advancement:
+                    self.barren_locations.append(loc)
+                    continue
+                state = base_state.copy()
                 state.locations_checked.add(loc)
                 if not self.multiworld.can_beat_game(state):
                     self.sots_locations.append(loc)
                     if reg not in self.sots_regions:
                         self.sots_regions.append(reg)
                 else:
-                    if loc.item.classification & IC.progression:
-                        self.progress_locations.append(loc)
-                        if reg not in self.progress_regions:
-                            self.progress_regions.append(reg)
-                    else:
-                        self.barren_locations.append(loc)
+                    self.progress_locations.append(loc)
+                    if reg not in self.progress_regions:
+                        self.progress_regions.append(reg)
             if reg not in self.sots_regions and reg not in self.progress_regions:
                 self.barren_regions.append(reg)
 
