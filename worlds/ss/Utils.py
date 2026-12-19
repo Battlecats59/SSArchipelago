@@ -14,6 +14,12 @@ CounterDumper.add_multi_representer(
     collections.Counter,
     lambda dumper, data: dumper.represent_dict(dict(data))
 )
+# Other games' item and region names can be StrEnums, which SafeDumper rejects
+CounterDumper.add_multi_representer(
+    str,
+    lambda dumper, data: dumper.represent_str(str.__str__(data))
+)
+
 
 def restricted_safe_dump(data, **kwargs):
     """
