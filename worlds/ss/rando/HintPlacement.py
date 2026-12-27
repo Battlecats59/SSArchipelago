@@ -325,7 +325,7 @@ class Hints:
                 locs = [
                     loc
                     for loc in self.world.multiworld.get_locations()
-                    if loc.item.name == itm_to_hint and loc.item.player == self.world.player
+                    if loc.item.name == itm_to_hint and loc.item.player == self.world.player and not loc.locked
                 ]
                 for loc in self.hinted_locations:
                     if loc in locs:
